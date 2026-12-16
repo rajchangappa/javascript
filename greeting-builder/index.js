@@ -1,29 +1,30 @@
-// Formats user's firstName and lastName as a single string
+const today = new Date();
+const hour = today.getHours();
+
+// Returns first and last name as a single string
 function formatName(firstName, lastName) {
-  return `${firstName} ${lastName}`;
+  const fullName = firstName + " " + lastName;
+
+  return fullName;
 }
 
-// Gets the greeting
+// Returns greeting as per the time of user input
 function getGreeting(timeOfDay) {
-  if (timeOfDay === "morning") {
-    return "Good morning";
+  if (timeOfDay >= 5 && timeOfDay < 12) {
+    return "Morning";
+  } else if (timeOfDay >= 12 && timeOfDay < 17) {
+    return "Afternoon";
+  } else if (timeOfDay >= 17 && timeOfDay < 21) {
+    return "Evening";
+  } else {
+    return "Night";
   }
-
-  if (timeOfDay === "afternoon") {
-    return "Good afternoon";
-  }
-
-  return "Good evening";
 }
 
-// Creates greeting
+// Asks user input to greet them
 function createGreeting(firstName, lastName, timeOfDay) {
-  const greeting = getGreeting(timeOfDay);
-  const name = formatName(firstName, lastName);
-
-  return `${greeting}, ${name}`;
+  formatName(firstName, lastName);
+  getGreeting(timeOfDay);
 }
 
-console.log(createGreeting("Ava", "Stone", "morning"));
-console.log(createGreeting("Noah", "Kim", "evening"));
-console.log(createGreeting("Mina", "Patel", "afternoon"));
+console.log(createGreeting("Kurosaki", "Ichigo", hour));
