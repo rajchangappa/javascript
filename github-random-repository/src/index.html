@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Github Random Repository</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <div class="heading">
+        <span class="heading-icon" aria-hidden="true"></span>
+        <h1>GitHub Repository Finder</h1>
+      </div>
+
+      <div class="dropdown-container">
+        <select id="language-selection" name="language-selection">
+          <option value="" selected disabled>Select a language</option>
+          <option value="javascript">JavaScript</option>
+          <option value="python">Python</option>
+          <option value="typescript">TypeScript</option>
+          <option value="go">Golang</option>
+        </select>
+      </div>
+
+      <div id="result-container" class="result-container">
+        <p id="result-placeholder">Please select a language</p>
+      </div>
+    </div>
+  </body>
+</html>
