@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A thoughtful little quiz through the people and moments that shaped Indian history."
+    />
+    <title>The India Story — A History Quiz</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <!-- This checkbox lets CSS switch from the welcome screen to the quiz. -->
+    <input
+      class="experience-toggle"
+      id="quiz-experience-started"
+      type="checkbox"
+      aria-label="Start the Indian history quiz"
+    />
+
+    <main class="quiz-app-shell">
+      <!-- Shared brand header stays visible in both quiz states. -->
+      <header class="quiz-app-header">
+        <a class="quiz-brand" href="*" aria-label="The India Story home">
+          <span class="quiz-brand-emblem" aria-hidden="true">✳</span>
+          <span class="quiz-brand-name">The India Story</span>
+        </a>
+        <span class="quiz-header-note">A little journey through time</span>
+      </header>
+
+      <!-- The first screen introduces the quiz and provides its CSS-only start control. -->
+      <section
+        class="quiz-welcome-screen"
+        aria-labelledby="welcome-screen-title"
+      >
+        <div class="welcome-copy">
+          <p class="eyebrow"><span aria-hidden="true"></span> A HISTORY QUIZ</p>
+          <h1 id="welcome-screen-title">
+            The past is<br />
+            <span>closer than</span><br />
+            you think.
+          </h1>
+          <p class="welcome-description">
+            From ancient empires to unforgettable turning points, discover the
+            stories that shaped India.
+          </p>
+          <label class="start-quiz-button" for="quiz-experience-started">
+            <span>Begin your journey</span>
+            <span class="button-arrow" aria-hidden="true">→</span>
+          </label>
+          <p class="welcome-footnote">
+            <span aria-hidden="true">✦</span> 5 questions
+            <span aria-hidden="true">·</span>
+            Take your time
+          </p>
+        </div>
+
+        <aside
+          class="welcome-artwork"
+          aria-label="A tribute to India's history"
+        >
+          <div class="artwork-sun"></div>
+          <div class="artwork-orbit artwork-orbit-outer"></div>
+          <div class="artwork-orbit artwork-orbit-inner"></div>
+          <div class="artwork-monument" aria-hidden="true">
+            <span class="monument-finial"></span>
+            <span class="monument-dome"></span>
+            <span class="monument-roof"></span>
+            <span class="monument-body"></span>
+            <span class="monument-arch monument-arch-left"></span>
+            <span class="monument-arch monument-arch-center"></span>
+            <span class="monument-arch monument-arch-right"></span>
+            <span class="monument-platform"></span>
+          </div>
+          <div class="artwork-foreground"></div>
+          <div class="artwork-caption">
+            <span class="caption-rule"></span>
+            <span>AN ENDURING LEGACY</span>
+            <span class="caption-rule"></span>
+          </div>
+          <span class="artwork-star artwork-star-one" aria-hidden="true"
+            >✳</span
+          >
+          <span class="artwork-star artwork-star-two" aria-hidden="true"
+            >✦</span
+          >
+        </aside>
+      </section>
+
+      <!-- JavaScript fills this reusable card with one question from quiz-data.js at a time. -->
+      <section
+        class="quiz-question-screen"
+        aria-labelledby="quiz-question-title"
+      >
+        <div class="quiz-progress-header">
+          <div class="quiz-progress-copy">
+            <p class="eyebrow">YOUR JOURNEY</p>
+            <p class="question-count">
+              Question <strong>01</strong> <span>of 05</span>
+            </p>
+          </div>
+          <div
+            class="quiz-progress-track"
+            role="progressbar"
+            aria-label="Quiz progress"
+            aria-valuemin="0"
+            aria-valuemax="5"
+            aria-valuenow="1"
+          >
+            <span></span>
+          </div>
+        </div>
+
+        <article class="question-card">
+          <div class="question-card-topline">
+            <span class="question-category"></span>
+            <span class="question-card-mark" aria-hidden="true">✳</span>
+          </div>
+          <h2 id="quiz-question-title"></h2>
+          <p class="answer-prompt">Choose the answer that feels right</p>
+
+          <!-- JavaScript fills this group with native, keyboard-accessible radio choices. -->
+          <fieldset class="answer-options">
+            <legend class="visually-hidden">Select your answer</legend>
+          </fieldset>
+
+          <!-- CSS reveals feedback and the advance button after an answer is selected. -->
+          <div class="answer-feedback" aria-live="polite">
+            <span class="feedback-icon" aria-hidden="true">✓</span>
+            <div>
+              <p class="feedback-title"></p>
+              <p class="feedback-description"></p>
+            </div>
+            <button class="next-question-button" type="button"></button>
+          </div>
+
+          <div class="question-card-footer">
+            <span
+              ><span class="footer-spark" aria-hidden="true">✦</span> Trust your
+              instincts</span
+            >
+            <span class="keyboard-hint">Select an answer above</span>
+          </div>
+        </article>
+        <section
+          class="quiz-completion-screen"
+          aria-labelledby="quiz-completion-title"
+        >
+          <p class="eyebrow">JOURNEY COMPLETE</p>
+          <h2 id="quiz-completion-title">A remarkable past, revisited.</h2>
+          <p class="quiz-score-label">YOUR SCORE</p>
+          <p class="quiz-score" aria-live="polite">
+            <span id="quiz-final-score">0</span>
+            <span class="quiz-score-total">/ 100</span>
+          </p>
+          <p>You've explored every question in this Indian history quiz.</p>
+          <button class="quiz-restart-button" type="button">Start again</button>
+        </section>
+        <p class="quiz-screen-note">
+          A journey through India's remarkable past
+        </p>
+      </section>
+
+      <!-- Closing brand note shared by both screens. -->
+      <footer class="quiz-app-footer">
+        <span>MADE FOR THE CURIOUS</span>
+        <span aria-hidden="true">·</span>
+        <span>ROOTED IN HISTORY</span>
+      </footer>
+    </main>
+  </body>
+</html>
