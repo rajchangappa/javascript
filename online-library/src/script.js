@@ -1,7 +1,7 @@
 import createNewBookForm from "./form.js";
 
 console.log("--- Script Connected ---");
-const myLibrary = [];
+let myLibrary = [];
 const displayBooksElement = document.getElementById("display-books-container");
 const addNewBookElement = document.getElementById("add-new-button-element");
 
@@ -12,8 +12,9 @@ function Book(id, title, author, description, pages) {
   this.author = author;
   this.description = description;
   this.pages = pages;
+  this.isRead = false;
 
-  return { id, title, author, description, pages };
+  return { id, title, author, description, pages, isRead: this.isRead };
 }
 
 // Add a new book
@@ -56,6 +57,7 @@ function displayBooks() {
 
     const book_card_element = document.createElement("div");
     book_card_element.classList.add("book-card-element");
+    book_card_element.dataset.bookId = book.id;
 
     const book_title_element = document.createElement("h2");
     book_title_element.classList.add("book-title-element");
@@ -73,16 +75,60 @@ function displayBooks() {
     book_pages_element.classList.add("book-pages-element");
     book_pages_element.textContent = `Pages: ${pages}`;
 
+    const card_buttons_container = document.createElement("div");
+    card_buttons_container.classList.add("card-buttons-container");
+
+    const remove_button_element = document.createElement("button");
+    remove_button_element.type = "button";
+    remove_button_element.textContent = "Remove book";
+
+    const read_button_element = document.createElement("button");
+    read_button_element.type = "button";
+    read_button_element.textContent = "mark as read";
+
+    card_buttons_container.append(remove_button_element, read_button_element);
+
     book_card_element.append(
       book_title_element,
       book_author_element,
       book_description_element,
       book_pages_element,
+      card_buttons_container,
     );
     displayBooksElement.appendChild(book_card_element);
+
+    read_button_element.addEventListener("click", (e) => {
+      const book_card_element = e.currentTarget.closest(".book-card-element");
+      const book_id = book_card_element?.dataset.bookId;
+      const book = myLibrary.find((book) => book.id === book_id);
+
+      if (!book) {
+        console.error(`No library book found with ID "${book_id}".`);
+        return;
+      }
+
+      book.isRead = !book.isRead;
+      read_button_element.textContent = book.isRead
+        ? "Mark as unread"
+        : "Mark as read";
+
+      console.table(myLibrary);
+    });
+
+    remove_button_element.addEventListener("click", (e) => {
+      const book_card_element = e.currentTarget.closest(".book-card-element");
+      const book_id = book_card_element?.dataset.bookId;
+
+      if (!book) {
+        console.error(`No library book found with ID "${book_id}".`);
+        return;
+      }
+
+      myLibrary = myLibrary.filter((book) => book.id !== book_id);
+      displayBooks();
+    });
   });
 }
 
-console.table(myLibrary);
-
 displayBooks();
+console.table(myLibrary);

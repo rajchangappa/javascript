@@ -43,6 +43,7 @@ button {
   color: #222;
   font: inherit;
   cursor: pointer;
+  text-transform: capitalize;
 }
 
 button:hover {
@@ -86,7 +87,7 @@ textarea:focus-visible {
 .book-title-element {
   color: #333;
   font-size: clamp(1.125rem, 2vw, 1.5rem);
-  }
+}
 
 .book-description-element {
   color: #4d4d4d;
