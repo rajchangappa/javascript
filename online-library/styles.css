@@ -5,3 +5,156 @@
   margin: 0;
   padding: 0;
 }
+
+body {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2rem);
+  color: #444;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding: 1rem clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid #d5d5d5;
+  background: #f1f1f1;
+}
+
+header a {
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  font-weight: 700;
+}
+
+button {
+  padding: 0.65rem 0.9rem;
+  border: 1px solid #888;
+  background: #e9e9e9;
+  color: #222;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ddd;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #555;
+  outline-offset: 2px;
+}
+
+.display-books-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  align-items: stretch;
+  gap: 1rem;
+}
+
+.placeholder-element {
+  grid-column: 1 / -1;
+  padding: 2rem;
+  border: 1px dashed #d5d5d5;
+  color: #666;
+  text-align: center;
+}
+
+.book-card-element {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  gap: 0.5rem;
+  min-width: 0;
+  min-height: 12rem;
+  padding: 1rem;
+  border: 1px solid #d5d5d5;
+  background: #f5f5f5;
+  overflow-wrap: anywhere;
+}
+
+.book-title-element {
+  color: #333;
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  }
+
+.book-description-element {
+  color: #4d4d4d;
+  font-size: 0.95rem;
+}
+
+.book-author-element {
+  color: #555;
+  font-size: 0.9rem;
+}
+
+.book-pages-element {
+  color: #666;
+  font-size: 0.85rem;
+}
+
+.new-book-form-container-element {
+  width: min(32rem, calc(100% - 2rem));
+  max-height: calc(100vh - 2rem);
+  margin: auto;
+  padding: 1.5rem;
+  border: 1px solid #999;
+  color: #444;
+  background: #fff;
+}
+
+.new-book-form-container-element::backdrop {
+  background: rgb(0 0 0 / 25%);
+}
+
+.new-book-form-element {
+  display: grid;
+  gap: 1rem;
+}
+
+.new-book-form-field-element {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.new-book-form-field-element input,
+.new-book-form-field-element textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid #aaa;
+  color: inherit;
+  background: #fff;
+  font: inherit;
+}
+
+.new-book-form-field-element textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+.new-book-form-actions-element {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+@media (max-width: 36rem) {
+  header {
+    padding: 1rem;
+  }
+
+  .new-book-form-container-element {
+    padding: 1rem;
+  }
+}
