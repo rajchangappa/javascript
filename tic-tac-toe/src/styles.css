@@ -5,3 +5,30 @@
   margin: 0;
   padding: 0;
 }
+
+body {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  height: 100vh;
+  width: 100vw;
+}
+
+.game-board {
+  display: grid;
+  height: 80%;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 2rem;
+  max-width: 720px;
+  width: 100%;
+}
+
+.box-element {
+  background-color: #f2f2f2;
+  border: 2px solid #ffffff;
+  border-radius: 0.3em;
+  cursor: pointer;
+}
+.box-element:hover {
+  background-color: #e9e9e9;
+}
